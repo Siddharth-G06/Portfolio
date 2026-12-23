@@ -1,70 +1,59 @@
 import { GitHubRepo } from "@/lib/github";
-import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 
 interface ProjectsProps {
   repos: GitHubRepo[];
+  username: string;
 }
 
-export function Projects({ repos }: ProjectsProps) {
-  const displayRepos = repos && repos.length > 0 ? repos : Array(6).fill(null).map((_, i) => ({
-    id: 1000 + i,
-    name: `Example Project ${i + 1}`,
-    full_name: `Siddharth-G06/Example-Project-${i + 1}`,
-    description: "A placeholder description for the project showcasing the design system and typography scale used across the portfolio.",
-    topics: ["python", "machine-learning"],
-    html_url: "#",
-    homepage: i % 3 === 0 ? "#" : null,
-    stargazers_count: [12, 34, 7, 89, 23, 5][i] ?? 0,
-    forks_count: [3, 8, 1, 14, 5, 0][i] ?? 0,
-    language: "Python",
-    updated_at: new Date().toISOString(),
-    fork: false,
-  })) as GitHubRepo[];
+export function Projects({ repos, username }: ProjectsProps) {
+  const hasRepos = repos && repos.length > 0;
 
   return (
-    <section id="work" className="relative pb-24 overflow-hidden pt-20">
-      <div className="max-w-[1440px] mx-auto px-8 lg:px-16 relative z-10">
-
-        <ScrollReveal>
-          <header className="mb-12">
-            <span className="text-[0.75rem] font-sans tracking-[0.2em] text-[#C47C3A] font-semibold uppercase block mb-4">
-              SELECTED WORK
-            </span>
-            <h2 className="text-6xl md:text-7xl font-heading text-[#F0E8D8] leading-[1.1] font-medium max-w-2xl">
-              Things I&apos;ve<br/>Built
-            </h2>
-          </header>
-        </ScrollReveal>
-
-        {/* CSS Grid */}
-        <div
-          className="grid gap-6"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}
+    <section id="work" className="scroll-mt-8 space-y-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-lg font-semibold text-neutral-900">Projects</h2>
+        <a
+          href={`https://github.com/${username}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-neutral-600 underline underline-offset-4 hover:text-neutral-900"
         >
-          {displayRepos.map((repo, idx) => {
-            const isFeatured = idx < 2;
-            const gridClass = isFeatured ? "md:col-span-2 lg:col-span-2 xl:col-span-2" : "";
-
-            return (
-              <ProjectCard
-                key={repo.name + idx}
-                name={repo.name}
-                description={repo.description}
-                language={repo.language}
-                stars={repo.stargazers_count}
-                forks={repo.forks_count}
-                topics={repo.topics}
-                html_url={repo.html_url}
-                homepage={repo.homepage}
-                className={gridClass}
-                index={idx}
-              />
-            );
-          })}
-        </div>
-
+          All repos on GitHub
+        </a>
       </div>
+
+      {hasRepos ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {repos.map((repo) => (
+            <ProjectCard
+              key={repo.id}
+              name={repo.name}
+              description={repo.description}
+              language={repo.language}
+              stars={repo.stargazers_count}
+              forks={repo.forks_count}
+              topics={repo.topics}
+              html_url={repo.html_url}
+              homepage={repo.homepage}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-md border border-neutral-200 p-4 text-sm text-neutral-600">
+          Could not load GitHub repositories right now. You can browse them
+          directly on{" "}
+          <a
+            href={`https://github.com/${username}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-900 underline underline-offset-4"
+          >
+            GitHub
+          </a>
+          .
+        </p>
+      )}
     </section>
   );
 }

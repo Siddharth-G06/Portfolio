@@ -12,16 +12,16 @@ export default async function Home() {
   const repos = await fetchGitHubRepos(username);
 
   return (
-    <>
+    <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-6">
       <Navbar />
-      <main className="flex min-h-screen flex-col bg-[#14100A] text-[#F0E8D8] selection:bg-[#C47C3A] selection:text-[#14100A]">
+      <main className="flex-1 space-y-16 py-10">
         <Hero />
-        <Projects repos={repos} />
+        <Projects repos={repos} username={username} />
         <About />
         <Timeline />
         <Connect />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

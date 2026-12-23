@@ -1,108 +1,19 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-/* 
- * TAILWIND EXTENSION - Custom Colors and Fonts
- */
 @theme inline {
-  /* Colors mapping based on tokens */
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --color-card: var(--card);
-  --color-card-foreground: var(--text);
-  --color-popover: var(--surface);
-  --color-popover-foreground: var(--text);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--bg);
-  --color-secondary: var(--surface);
-  --color-secondary-foreground: var(--text);
-  --color-muted: var(--surface);
-  --color-muted-foreground: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--bg);
-  --color-border: var(--border);
-  --color-input: var(--border);
-  --color-ring: var(--accent);
-
-  /* User-defined extra colors */
-  --color-espresso: #26190F;
-  --color-walnut: #352515;
-  --color-teak: #5A4028;
-  --color-caramel: #8A5A30;
-  --color-sand: #E5D5C5;
-  --color-linen: #F5EFEB;
-  --color-stone: #8A7A6A;
-  --color-bark: #1E1610;
-
-  /* Fonts */
-  --font-sans: var(--font-sora);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-cormorant);
-}
-
-:root, .dark {
-  --bg:          #14100A;
-  --surface:     #1E1610;
-  --card:        #26190F;
-  --accent:      #C47C3A;
-  --accent-soft: #A89070;
-  --text:        #F0E8D8;
-  --muted:       #8A7A6A;
-  --border:      #352515;
-
-  /* Chart colors or fallback ones so shadcn is happy */
-  --chart-1: #C47C3A;
-  --chart-2: #A89070;
-  --chart-3: #8A7A6A;
-  --chart-4: #5A4028;
-  --chart-5: #352515;
-  --radius: 0.5rem;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply bg-background text-foreground font-sans relative;
-  }
-
-  /* SVG Noise Overlay for Grain */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-  }
-
-  /* Selection Highlight */
-  ::selection {
-    background-color: var(--accent);
-    color: var(--bg);
-  }
-
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--surface);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-soft);
+    background-color: #ffffff;
+    color: #171717;
+    font-family: var(--font-sans);
+    line-height: 1.6;
   }
 }
